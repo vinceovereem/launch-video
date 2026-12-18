@@ -1,0 +1,119 @@
+{
+  "project": {
+    "name": "acme-desk",
+    "website": "https://acmedesk.example",
+    "duration_s": 3.2,
+    "fps": 24,
+    "exports": [
+      "16x9",
+      "9x16"
+    ]
+  },
+  "paths": {
+    "raw": "raw-videos",
+    "references": "references",
+    "final": "final-video"
+  },
+  "footage_policy": "synthetic-test",
+  "brand": {
+    "name": "Acme Desk",
+    "colors": {
+      "accent": "#3D7A6A",
+      "text": "#EBEBEB",
+      "dark": "#1C2422",
+      "background": "#101211",
+      "canvas": "#F3F1EC"
+    },
+    "logo": "raw-videos/logo.png",
+    "font": "Inter",
+    "tagline": "a calmer desk.",
+    "cta": "Start free",
+    "url_on_end_card": "acmedesk.example"
+  },
+  "voiceover": {
+    "file": "raw-videos/vo-clean.wav",
+    "timings": "raw-videos/vo-timings.json",
+    "takes": "raw-videos/vo-takes.json",
+    "natural_unpolished": true,
+    "turning_word": "not",
+    "drop_at": 1.55
+  },
+  "music": {
+    "title": "synthetic tone",
+    "artist": "test fixture",
+    "file": "raw-videos/music.wav",
+    "edit_points": "music-edit-points.json",
+    "bed": "raw-videos/music-bed.wav",
+    "mix": "raw-videos/mix.wav",
+    "licence": "generated for tests"
+  },
+  "style": {
+    "bw_until_turning_line": true,
+    "hard_colour_switch": true,
+    "word_case": "lower"
+  },
+  "encode": {
+    "preset": "ultrafast",
+    "crf": 30
+  },
+  "script": [
+    {
+      "id": "past",
+      "act": 1,
+      "text": "notes piled up.",
+      "keys": [
+        "notes"
+      ]
+    },
+    {
+      "id": "gap_heavy",
+      "kind": "gap",
+      "duration": 0.5
+    },
+    {
+      "id": "turn",
+      "act": 2,
+      "text": "what if work was not one more app?",
+      "keys": [
+        "not",
+        "app"
+      ]
+    },
+    {
+      "id": "product",
+      "act": 3,
+      "text": "type it.",
+      "keys": [
+        "type"
+      ]
+    }
+  ],
+  "shots": "shot-list.json",
+  "contact_sheet": [
+    {
+      "label": "struggle",
+      "t": 0.3
+    },
+    {
+      "label": "word card",
+      "t": 1.3
+    },
+    {
+      "label": "colour switch",
+      "t": 1.75
+    },
+    {
+      "label": "chat",
+      "t": 2.3
+    },
+    {
+      "label": "end card",
+      "t": 3.05
+    }
+  ],
+  "outputs": {
+    "16x9": "final-video/acme-desk-16x9.mp4",
+    "9x16": "final-video/acme-desk-9x16.mp4",
+    "contact_sheet": "final-video/contact-sheet.png"
+  }
+}

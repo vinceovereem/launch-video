@@ -1,0 +1,38 @@
+{
+  "source": "raw-videos/music.wav",
+  "licence": "synthetic test tone",
+  "duration": 3.2,
+  "hit_src": 0.5,
+  "hit_dest": 0.7,
+  "drop_dest": 1.55,
+  "segments": [
+    {
+      "name": "open",
+      "dest": 0.0,
+      "src": 0.0,
+      "until": 1.55,
+      "xfade_in": 0.0
+    },
+    {
+      "name": "release",
+      "dest": 1.55,
+      "src": 1.55,
+      "until": 3.2,
+      "xfade_in": 0.12
+    }
+  ],
+  "gaps": {
+    "intro": [
+      0.0,
+      0.12
+    ],
+    "heavy": [
+      0.55,
+      1.05
+    ],
+    "endcard": [
+      2.9,
+      3.2
+    ]
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "duration": 3.2,
+  "drop_at": 1.55,
+  "takes": [
+    {
+      "id": "past",
+      "kind": "speech",
+      "text": "notes piled up.",
+      "start": 0.12,
+      "end": 0.52,
+      "words": [
+        {
+          "word": "notes",
+          "start": 0.12,
+          "end": 0.28,
+          "key": true
+        },
+        {
+          "word": "piled",
+          "start": 0.28,
+          "end": 0.42,
+          "key": false
+        },
+        {
+          "word": "up.",
+          "start": 0.42,
+          "end": 0.52,
+          "key": false
+        }
+      ]
+    },
+    {
+      "id": "gap_heavy",
+      "kind": "gap",
+      "start": 0.55,
+      "end": 1.05,
+      "text": ""
+    },
+    {
+      "id": "turn",
+      "kind": "speech",
+      "text": "what if work was not one more app?",
+      "start": 1.1,
+      "end": 2.02,
+      "drop_at": 1.55,
+      "words": [
+        {
+          "word": "what",
+          "start": 1.1,
+          "end": 1.22
+        },
+        {
+          "word": "if",
+          "start": 1.22,
+          "end": 1.32
+        },
+        {
+          "word": "work",
+          "start": 1.34,
+          "end": 1.46
+        },
+        {
+          "word": "was",
+          "start": 1.46,
+          "end": 1.54
+        },
+        {
+          "word": "not",
+          "start": 1.55,
+          "end": 1.66,
+          "key": true
+        },
+        {
+          "word": "one",
+          "start": 1.68,
+          "end": 1.78,
+          "strike": true,
+          "key": true
+        },
+        {
+          "word": "more",
+          "start": 1.78,
+          "end": 1.9,
+          "strike": true,
+          "key": true
+        },
+        {
+          "word": "app?",
+          "start": 1.9,
+          "end": 2.02,
+          "strike": true,
+          "key": true
+        }
+      ]
+    },
+    {
+      "id": "product",
+      "kind": "speech",
+      "text": "type it.",
+      "start": 2.12,
+      "end": 2.42,
+      "words": [
+        {
+          "word": "type",
+          "start": 2.12,
+          "end": 2.28,
+          "key": true
+        },
+        {
+          "word": "it.",
+          "start": 2.3,
+          "end": 2.42
+        }
+      ]
+    },
+    {
+      "id": "gap_endcard",
+      "kind": "gap",
+      "start": 2.9,
+      "end": 3.2,
+      "text": ""
+    }
+  ]
+}

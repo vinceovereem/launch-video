@@ -1,0 +1,113 @@
+[
+  {
+    "id": "past",
+    "t0": 0.0,
+    "t1": 0.55,
+    "kind": "stock",
+    "grade": "bw",
+    "src": "raw-videos/desk.mp4",
+    "take": "past",
+    "ss": 0.0,
+    "bias": "c",
+    "loop": true,
+    "zoom": 1.04,
+    "typography": "normal",
+    "synthetic": true
+  },
+  {
+    "id": "chaos",
+    "t0": 0.55,
+    "t1": 1.05,
+    "kind": "template",
+    "template": "calendar",
+    "grade": "bw",
+    "typography": "none",
+    "title": "due this week"
+  },
+  {
+    "id": "question",
+    "t0": 1.05,
+    "t1": 1.55,
+    "kind": "template",
+    "template": "solid",
+    "fill": "#101211",
+    "grade": "clean",
+    "take": "turn",
+    "typography": "card"
+  },
+  {
+    "id": "payoff",
+    "t0": 1.55,
+    "t1": 2.05,
+    "kind": "template",
+    "template": "solid",
+    "fill": "#101211",
+    "grade": "clean",
+    "take": "turn",
+    "typography": "card",
+    "strike": [
+      "one",
+      "more",
+      "app"
+    ]
+  },
+  {
+    "id": "chat",
+    "t0": 2.05,
+    "t1": 2.55,
+    "kind": "template",
+    "template": "chat",
+    "grade": "clean",
+    "typography": "none",
+    "take": "product",
+    "messages": [
+      {
+        "side": "in",
+        "text": "what if the pile was one list?",
+        "appear": 0.05
+      },
+      {
+        "side": "out",
+        "text": "on it.",
+        "appear": 0.28,
+        "voice": true
+      }
+    ]
+  },
+  {
+    "id": "features",
+    "t0": 2.55,
+    "t1": 2.9,
+    "kind": "template",
+    "template": "features",
+    "grade": "clean",
+    "typography": "none",
+    "cards": [
+      {
+        "title": "type it.",
+        "kind": "text",
+        "body": "one line",
+        "appear": 0.02
+      },
+      {
+        "title": "snap it.",
+        "kind": "photo",
+        "appear": 0.12
+      },
+      {
+        "title": "say it.",
+        "kind": "voice",
+        "appear": 0.22
+      }
+    ]
+  },
+  {
+    "id": "endcard",
+    "t0": 2.9,
+    "t1": 3.2,
+    "kind": "template",
+    "template": "endcard",
+    "grade": "clean",
+    "typography": "none"
+  }
+]

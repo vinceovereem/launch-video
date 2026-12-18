@@ -68,6 +68,37 @@ Writing rules:
 - Aim for about 130–160 spoken words for 60–75 s, more for 90 s. If the song is slow, fewer words. If it is fast, shorter phrases, not a rushed paragraph.
 - A struck-through phrase (the thing the product refuses to be) is marked `"strike": true` in the timings.
 
+## 2b. Story opening (second person) — offer this as one of the two scripts
+
+Users responded best to a script that opens on the viewer's own story, the way motivational reels do. Second person, short spoken lines, no product name until the turn.
+
+```
+[PIANO / QUIET INTRO — voice starts about 1 s in]
+
+ACT 1 — THE DECISION (black and white)
+"There was a day you decided to take care of a whole company's money."
+"You wanted <what they hoped for: clarity, control, a calm month-end>."
+
+ACT 2 — THE ROUTINE TOOK OVER (black and white, a bit more weight)
+"But the month became routine."
+"<pain>. <pain>. <pain>."               <- one picture per pain, cut on beats
+"And the answer is always… one more spreadsheet."   <- strike "one more spreadsheet"
+
+THE QUESTION (short pause before it)
+"What if your <job / team> could be…"
+"<free>?"                                <- turning word ON the full-band hit, colour switches here
+
+ACT 3 — PRODUCT (colour, lighter voice, a smile)
+"<feature as an outcome>." x 3–5, one screen recording each
+"<the everyday question>? <the instant answer>."    <- e.g. "Can we pay on Friday? Yes."
+
+CLOSE (music drops back — land the line in the pause)
+"Because the final word is still yours."
+[END CARD — logo, promise, CTA, URL]
+```
+
+Write it in the film's language from the start (for example Brazilian Portuguese); do not translate an English draft at the end. Keep each line to what a person can say in one breath.
+
 ## 3. Shot suggestion table
 
 | # | Time | VO line | Picture | Source | Grade | Type | Beat |

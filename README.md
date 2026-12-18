@@ -20,7 +20,7 @@ The picture of the form is `assets/style-reference-sheet.jpg`. The working metho
 
 ## Install
 
-Python 3.10+, ffmpeg, and ffprobe on `PATH`.
+Python 3.10+, ffmpeg, and ffprobe on `PATH`, plus a bold sans font (Inter) and fontconfig. On a fresh Mac, see `references/setup.md` for the Homebrew commands.
 
 ```bash
 python -m venv .venv
@@ -147,7 +147,15 @@ Shot list, music edit points, and voice timings are specified in `references/sty
 
 ## Agents
 
-If you are Cursor, Claude Code, or Grok Bot, read `.cursor/skills/launch-video-maker/SKILL.md` and follow it in order: website, song (creative fit, then the rights notice), look, two scripts for approval, voice and music, then `launch-video build --snap-to-beats`. Do not generate visuals.
+The skill is `SKILL.md` at the root of this repository. The same file is linked at `.claude/skills/launch-video-maker/SKILL.md` (Claude Code, Claude desktop) and `.cursor/skills/launch-video-maker/SKILL.md` (Cursor).
+
+To use it in Claude on any project, install the whole repository as a personal skill:
+
+```bash
+git clone https://github.com/vinceovereem/launch-video ~/.claude/skills/launch-video-maker
+```
+
+The agent keeps a to-do list with one item per step (setup, website, references, song, scripts, voice, music edit, footage, placeholders, draft, final) and asks a structured question at every gate before it spends credits, downloads, or renders. Read `references/field-notes.md` for what users pushed back on and the defaults that came out of it. Do not generate visuals.
 
 ## Tests
 

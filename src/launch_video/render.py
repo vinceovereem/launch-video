@@ -60,6 +60,17 @@ def cover_vf(w: int, h: int, zoom: float, dur: float, bias: str) -> str:
     )
 
 
+def _plate(value):
+    """Shot field `plate`: true for a dark box behind the words, or "#RRGGBBAA"."""
+    if not value:
+        return None
+    if value is True:
+        return (10, 12, 16, 184)
+    s = str(value).lstrip("#")
+    rgba = [int(s[i:i + 2], 16) for i in range(0, len(s), 2)]
+    return tuple(rgba + [184] * (4 - len(rgba)))
+
+
 def check_footage(project: Project, shot: dict) -> None:
     """Real photographs and footage only, unless this is the synthetic test fixture."""
     kind = shot.get("kind") or "stock"
@@ -276,6 +287,7 @@ def _typography_states(project, shot, aspect, words, folder: Path) -> list[tuple
         image = render_phrase_stable(
             (w, h), glyphs, [i < count for i in range(len(glyphs))],
             font, project.brand, y_frac=y_frac, pad=pad,
+            plate=_plate(shot.get("plate")),
         )
         path = folder / f"{aspect}_{shot['id']}_{rel:.3f}.png"
         image.save(path)

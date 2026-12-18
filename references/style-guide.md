@@ -119,6 +119,7 @@ Match the song you actually have. A slow hymn does not get trailer cutting. A dr
 | `grade` | `bw`, `color`, `sunrise`, `clean`, `none` |
 | `take` | Voiceover take id whose words are shown |
 | `typography` | `normal`, `card`, `top`, `low`, `none` |
+| `plate` | `true` for a tight dark rounded box behind the words being spoken (or `"#RRGGBBAA"`). Use it on every shot with spoken words over light or busy footage; never a full-width band. |
 | `strike` | Words to strike through, in addition to flags on the timings |
 | `ss`, `bias`, `loop`, `zoom`, `extra_vf` | In-point, crop bias (`c` or `r`), loop, Ken Burns zoom, extra ffmpeg filters (end them with a comma) |
 | `fill` | Hex colour for a solid word-card plate |

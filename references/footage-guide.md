@@ -43,4 +43,5 @@ Many sites draw the logo in CSS or inline SVG, so there is no logo file to downl
 - Do not lay giant words over busy UI screenshots; use a dark word card, or `low` typography over calm footage.
 - The payoff word on the colour switch reads best in white over the image.
 - Chat bubbles render small; for the key question of the film use a giant word card instead.
-- Product UI is usually light; white words on top of it need a dark band or a different placement. Check it on the contact sheet.
+- Product UI is usually light; white words on top of it need `"plate": true` on the shot: a tight dark box around just the spoken words. Do not use a full-width `drawbox` band in `extra_vf`: people read it as a huge grey block. Check it on the contact sheet.
+- Every shot that carries words needs `typography` set. A shot without it shows no subtitles, so when you rebuild a shot list, copy `typography` and `plate` onto every new or reused shot and check the contact sheet for missing words.

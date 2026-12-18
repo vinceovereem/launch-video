@@ -18,4 +18,7 @@ Real corrections from building a Portuguese launch film (a finance product, "Fre
 | Setup | Engine could not run (Python 3.9, no ffmpeg) | "Help me install ffmpeg and Python 3.10+" | Setup check is step 0, with exact install commands |
 | Fonts | Tests failed: Inter installed as `.otf`, engine looked for `.ttf` only | — | Engine now finds `.otf` and variable fonts; setup installs fontconfig |
 | Legibility | Brand blue on dark footage, white text on a light card, tiny chat bubbles | (caught on the contact sheet) | Lighter accent tint for type, dark word cards, giant words for the key question, legibility check before sending |
+| Subtitle boxes | A full-width grey band under the words on product screens | "the subtitles are on a huge gray block, make it just around the text" | `"plate": true` on the shot: a tight rounded box behind the spoken words only |
+| Missing subtitles | Rebuilt shot list dropped `typography` on reused shots | "make sure the subtitles are across the whole video" | Set `typography` and `plate` on every spoken shot; check every line on the contact sheet |
+| Voice splice | Cut the voice to add a pause, both halves played at once | "there are 2 voices overlapping" | Join pieces end to end with `concat` (silence, part A, silence, part B); transcribe the final mix before sending |
 | Process | Decisions in long messages | "Ask questions and keep a to-do list" | A to-do item per step and a structured question at every gate |

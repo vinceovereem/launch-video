@@ -62,3 +62,25 @@ def test_detection_box_and_end_card_use_the_brand():
     assert card.size == (640, 360)
     light = [p for p in np.asarray(card).reshape(-1, 4) if p[0] > 180 and p[1] > 180 and p[2] > 180]
     assert len(light) > 40
+
+
+def test_plate_draws_a_tight_box_behind_the_spoken_words_only():
+    font = load_font(64, "Inter", 700)
+    words = [Glyph("dá", accent=True, strike=False), Glyph("pra", accent=False, strike=False),
+             Glyph("pagar", accent=False, strike=False), Glyph("sexta?", accent=False, strike=False)]
+    plate = (10, 12, 16, 184)
+    half = np.asarray(render_phrase_stable((1920, 1080), words, [True, True, False, False], font, Palette, y_frac=0.78, plate=plate))
+    full = np.asarray(render_phrase_stable((1920, 1080), words, [True] * 4, font, Palette, y_frac=0.78, plate=plate))
+    def box(a):
+        ys, xs = np.nonzero(a[:, :, 3] > 150)
+        return xs.min(), xs.max(), ys.min(), ys.max()
+    x0, x1, y0, y1 = box(full)
+    # Tight: nowhere near full width, and only a line high.
+    assert x1 - x0 < 1920 * 0.6
+    assert y1 - y0 < 64 * 2.2
+    # The box grows with the words: half the phrase makes a narrower box.
+    hx0, hx1, _, _ = box(half)
+    assert hx1 - hx0 < (x1 - x0) * 0.8
+    # Without a plate there is no box: far fewer opaque pixels.
+    bare = np.asarray(render_phrase_stable((1920, 1080), words, [True] * 4, font, Palette, y_frac=0.78))
+    assert (bare[:, :, 3] > 150).sum() < (full[:, :, 3] > 150).sum() * 0.6

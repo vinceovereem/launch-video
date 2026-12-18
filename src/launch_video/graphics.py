@@ -101,7 +101,10 @@ def _wrap(words: list[tuple[int, Glyph]], font, max_w: float, tracking: float) -
     return lines
 
 
-def _draw_lines(im, lines, font, palette, visible, y, tracking):
+def _draw_lines(im, lines, font, palette, visible, y, tracking, plate=None):
+    """Draw wrapped lines. `plate` (an RGBA tuple) puts a tight rounded box
+    behind the words that are visible on each line, so type stays readable on
+    light footage without a full-width band."""
     draw = ImageDraw.Draw(im)
     space = int(font.size * 0.32)
     lh = _line_height(font)
@@ -110,10 +113,24 @@ def _draw_lines(im, lines, font, palette, visible, y, tracking):
         gaps = space * (len(line) - 1)
         line_w = sum(widths) + gaps
         x = (im.width - line_w) / 2
-        for (idx, glyph), tw in zip(line, widths):
+        xs = []
+        for tw in widths:
+            xs.append(x)
+            x += tw + space
+        if plate:
+            shown = [k for k, (idx, _) in enumerate(line) if visible[idx]]
+            if shown:
+                px, py = int(font.size * 0.32), int(font.size * 0.16)
+                top = y + font.getbbox("Áyg")[1]
+                draw.rounded_rectangle(
+                    [xs[shown[0]] - px, top - py, xs[shown[-1]] + widths[shown[-1]] + px, top + lh + py],
+                    radius=int(font.size * 0.22),
+                    fill=tuple(plate),
+                )
+        for (idx, glyph), tw, x in zip(line, widths, xs):
             if visible[idx]:
                 fill = palette.accent if glyph.accent else palette.text
-                draw_tracked(im, (x, y), glyph.text, font, fill, tracking)
+                draw_tracked(im, (x, y), glyph.text, font, fill, tracking, shadow=not plate)
                 if glyph.strike:
                     strike_y = y + int(lh * 0.62)
                     thickness = max(3, font.size // 12)
@@ -122,7 +139,6 @@ def _draw_lines(im, lines, font, palette, visible, y, tracking):
                         fill=palette.accent,
                         width=thickness,
                     )
-            x += tw + space
         y += lh + int(lh * 0.28)
     return y
 
@@ -136,6 +152,7 @@ def render_phrase_stable(
     y_frac: float = 0.5,
     pad: int = 80,
     tracking: float = TRACKING,
+    plate=None,
 ) -> Image.Image:
     """Draw only `visible` words. Every word keeps the position of the full line."""
     width, height = size
@@ -172,9 +189,9 @@ def render_phrase_stable(
     total = body_h + lead_h + gap
     y = int(height * y_frac - total / 2)
     if leads and lead_font is not None:
-        y = _draw_lines(im, lead_lines, lead_font, palette, visible, y, tracking)
+        y = _draw_lines(im, lead_lines, lead_font, palette, visible, y, tracking, plate)
         y += gap
-    _draw_lines(im, body_lines, font, palette, visible, y, tracking)
+    _draw_lines(im, body_lines, font, palette, visible, y, tracking, plate)
     return im
 
 

@@ -10,7 +10,10 @@ from PIL import ImageFont
 
 _CANDIDATES = (
     "Inter-Bold.ttf",
+    "Inter-Bold.otf",
+    "InterVariable.ttf",
     "Inter-SemiBold.ttf",
+    "Inter-SemiBold.otf",
     "Inter.ttf",
     "DejaVuSans-Bold.ttf",
     "LiberationSans-Bold.ttf",

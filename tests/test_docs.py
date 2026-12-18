@@ -9,7 +9,7 @@ def _text(rel: str) -> str:
 
 def test_guides_require_real_footage_beats_and_the_three_folders():
     readme = _text("README.md")
-    skill = _text(".cursor/skills/launch-video-maker/SKILL.md")
+    skill = _text("SKILL.md")
     style = _text("references/style-guide.md")
     script = _text("references/script-and-shots-template.md")
     music = _text("references/music-catalog.md")
@@ -33,3 +33,14 @@ def test_guides_require_real_footage_beats_and_the_three_folders():
     assert (ROOT / "raw-videos" / "README.md").is_file()
     assert (ROOT / "final-video" / "README.md").is_file()
     assert (ROOT / "references" / "links.md").is_file()
+
+
+def test_skill_is_linked_for_claude_and_cursor_and_asks_with_a_todo_list():
+    skill = _text("SKILL.md")
+    for rel in (".claude/skills/launch-video-maker/SKILL.md", ".cursor/skills/launch-video-maker/SKILL.md"):
+        assert _text(rel) == skill
+    assert "to-do list" in skill.lower()
+    assert "AskUserQuestion" in skill
+    for guide in ("voice-guide", "footage-guide", "setup", "field-notes"):
+        assert f"references/{guide}.md" in skill
+        assert (ROOT / "references" / f"{guide}.md").is_file()

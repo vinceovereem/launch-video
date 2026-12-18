@@ -1,0 +1,40 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.DS_Store
+
+# Render scratch and exports. The folder stays; the films do not.
+final-video/*
+!final-video/README.md
+!final-video/.gitkeep
+
+# Source media stays on disk, not in git, unless you choose to add it.
+raw-videos/*
+!raw-videos/README.md
+!raw-videos/.gitkeep
+
+# User inspiration clips. The method notes in references/*.md stay tracked.
+references/*.mp4
+references/*.mov
+references/*.mkv
+references/*.webm
+references/*.wav
+references/*.mp3
+references/*.jpg
+references/*.jpeg
+references/*.png
+references/*.webp
+
+examples/sample-project/raw-videos/*
+!examples/sample-project/raw-videos/README.md
+!examples/sample-project/raw-videos/.gitkeep
+!examples/sample-project/raw-videos/vo-timings.json
+examples/sample-project/final-video/*
+!examples/sample-project/final-video/README.md
+!examples/sample-project/final-video/.gitkeep
+examples/sample-project/final-video/.work/

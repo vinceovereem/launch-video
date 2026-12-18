@@ -1,0 +1,28 @@
+[project]
+name = "launch-video"
+version = "0.1.0"
+description = "Words-first product launch videos from real footage, a human voice, and music."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "Pillow>=10.0",
+  "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+whisper = ["faster-whisper>=1.0.0"]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+launch-video = "launch_video.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
